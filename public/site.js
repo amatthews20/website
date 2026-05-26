@@ -1,5 +1,3 @@
-const darkModeButton = document.getElementById("darkMode");
-const storageKey = "aidan-website-theme";
 const emailLink = document.getElementById("contact-email");
 const content = window.siteContent || {};
 
@@ -70,24 +68,7 @@ function renderPageContent() {
   renderParagraphs("tutoring-contact-content", content.tutoring?.contact);
 }
 
-function applyTheme(theme) {
-  document.body.classList.toggle("dark-mode", theme === "dark");
-}
-
-const storedTheme = window.localStorage.getItem(storageKey);
-if (storedTheme === "dark" || storedTheme === "light") {
-  applyTheme(storedTheme);
-}
-
 renderPageContent();
-
-if (darkModeButton) {
-  darkModeButton.addEventListener("click", () => {
-    const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
-    applyTheme(nextTheme);
-    window.localStorage.setItem(storageKey, nextTheme);
-  });
-}
 
 if (emailLink) {
   const user = "amatthews";
